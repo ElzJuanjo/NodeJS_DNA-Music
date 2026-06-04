@@ -4,7 +4,8 @@ import cors from "cors";
 import { env } from "./env";
 import { errorHandler } from "../middleware/errorHandler";
 import { createAuthRouter } from "../../interfaces/routes/authRoutes";
-import { authController } from "../../interfaces/dependencies/container";
+import { createSedeRouter } from "../../interfaces/routes/sedeRoutes";
+import { authController, sedeController } from "../../interfaces/dependencies/container";
 
 export function createApp() {
   const app = express();
@@ -31,6 +32,9 @@ export function createApp() {
 
   // Rutas de auth
   app.use("/api/auth", createAuthRouter(authController));
+
+  // Rutas de sedes
+  app.use("/api/sedes", createSedeRouter(sedeController));
 
   // El error handler SIEMPRE va último.
   // Express identifica un error handler por tener 4 parámetros (err, req, res, next).
