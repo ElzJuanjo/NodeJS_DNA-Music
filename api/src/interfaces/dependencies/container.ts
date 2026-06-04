@@ -1,5 +1,6 @@
 import { PrismaUserRepository } from "../../infra/adapters/PrismaUserRepository";
 import { PrismaSedeRepository } from "../../infra/adapters/PrismaSedeRepository";
+import { PrismaStudentRepository } from "../../infra/adapters/PrismaStudentRepository";
 import { RegisterUseCase } from "../../application/use_cases/auth/RegisterUseCase";
 import { LoginUseCase } from "../../application/use_cases/auth/LoginUseCase";
 import { GetSedesUseCase } from "../../application/use_cases/sede/GetSedesUseCase";
@@ -7,12 +8,19 @@ import { GetSedeByIdUseCase } from "../../application/use_cases/sede/GetSedeById
 import { CreateSedeUseCase } from "../../application/use_cases/sede/CreateSedeUseCase";
 import { UpdateSedeUseCase } from "../../application/use_cases/sede/UpdateSedeUseCase";
 import { DeleteSedeUseCase } from "../../application/use_cases/sede/DeleteSedeUseCase";
+import { GetStudentsUseCase } from "../../application/use_cases/student/GetStudentsUseCase";
+import { GetStudentByIdUseCase } from "../../application/use_cases/student/GetStudentByIdUseCase";
+import { CreateStudentUseCase } from "../../application/use_cases/student/CreateStudentUseCase";
+import { UpdateStudentUseCase } from "../../application/use_cases/student/UpdateStudentUseCase";
+import { DeleteStudentUseCase } from "../../application/use_cases/student/DeleteStudentUseCase";
 import { AuthController } from "../controllers/AuthController";
 import { SedeController } from "../controllers/SedeController";
+import { StudentController } from "../controllers/StudentController";
 
 // ── Repositories ────────────────────────────────────────────────────
 const userRepository = new PrismaUserRepository();
 const sedeRepository = new PrismaSedeRepository();
+const studentRepository = new PrismaStudentRepository();
 
 // ── Auth ─────────────────────────────────────────────────────────────
 const registerUseCase = new RegisterUseCase(userRepository);
@@ -32,4 +40,19 @@ export const sedeController = new SedeController(
   createSedeUC,
   updateSedeUC,
   deleteSedeUC
+);
+
+// ── Estudiantes ────────────────────────────────────────────────────────
+const getStudentsUC = new GetStudentsUseCase(studentRepository);
+const getStudentByIdUC = new GetStudentByIdUseCase(studentRepository);
+const createStudentUC = new CreateStudentUseCase(studentRepository);
+const updateStudentUC = new UpdateStudentUseCase(studentRepository);
+const deleteStudentUC = new DeleteStudentUseCase(studentRepository);
+
+export const studentController = new StudentController(
+  getStudentsUC,
+  getStudentByIdUC,
+  createStudentUC,
+  updateStudentUC,
+  deleteStudentUC
 );

@@ -5,7 +5,8 @@ import { env } from "./env";
 import { errorHandler } from "../middleware/errorHandler";
 import { createAuthRouter } from "../../interfaces/routes/authRoutes";
 import { createSedeRouter } from "../../interfaces/routes/sedeRoutes";
-import { authController, sedeController } from "../../interfaces/dependencies/container";
+import { createStudentRouter } from "../../interfaces/routes/studentRoutes";
+import { authController, sedeController, studentController } from "../../interfaces/dependencies/container";
 
 export function createApp() {
   const app = express();
@@ -35,6 +36,9 @@ export function createApp() {
 
   // Rutas de sedes
   app.use("/api/sedes", createSedeRouter(sedeController));
+
+  // Rutas de estudiantes
+  app.use("/api/estudiantes", createStudentRouter(studentController));
 
   // El error handler SIEMPRE va último.
   // Express identifica un error handler por tener 4 parámetros (err, req, res, next).
