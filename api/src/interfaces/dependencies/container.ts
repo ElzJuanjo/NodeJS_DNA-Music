@@ -16,11 +16,15 @@ import { DeleteStudentUseCase } from "../../application/use_cases/student/Delete
 import { AuthController } from "../controllers/AuthController";
 import { SedeController } from "../controllers/SedeController";
 import { StudentController } from "../controllers/StudentController";
+import { PrismaStatsRepository } from "../../infra/adapters/PrismaStatsRepository";
+import { GetStatsUseCase } from "../../application/use_cases/stats/GetStatsUseCase";
+import { StatsController } from "../controllers/StatsController";
 
 // ── Repositories ────────────────────────────────────────────────────
 const userRepository = new PrismaUserRepository();
 const sedeRepository = new PrismaSedeRepository();
 const studentRepository = new PrismaStudentRepository();
+const statsRepository = new PrismaStatsRepository();
 
 // ── Auth ─────────────────────────────────────────────────────────────
 const registerUseCase = new RegisterUseCase(userRepository);
@@ -56,3 +60,7 @@ export const studentController = new StudentController(
   updateStudentUC,
   deleteStudentUC
 );
+
+// ── Stats ──────────────────────────────────────────────────────────────
+const getStatsUC = new GetStatsUseCase(statsRepository);
+export const statsController = new StatsController(getStatsUC);
